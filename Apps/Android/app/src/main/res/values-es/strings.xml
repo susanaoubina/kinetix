@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Traducción al español (versión del aula). Basado en values/strings.xml del proyecto KinetiX de reivaxy (CC BY-NC-SA 4.0). -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!--    Menú -->
+    <string name="action_settings">Ajustes de la app</string>
+    <string name="action_settings_kinetix">Ajustes KinetiX</string>
+    <string name="action_about">Acerca de</string>
+
+    <string name="close">Cerrar</string>
+    <string name="open">Abrir</string>
+    <string name="openPinch">Pinza abierta</string>
+    <string name="closedPinch">Pinza cerrada</string>
+    <string name="one">Uno</string>
+    <string name="two">Dos</string>
+    <string name="three">Tres</string>
+    <string name="four">Cuatro</string>
+    <string name="five">Cinco</string>
+    <string name="ok">Vale</string>
+    <string name="demo">Demo</string>
+    <string name="scratch">Rascar</string>
+    <string name="come">Ven</string>
+    <string name="love">Te quiero</string>
+    <string name="rock">Rock</string>
+
+    <string name="calibration">Calibración</string>
+
+    <!-- OTA -->
+    <string name="ota_update">Actualizar firmware (OTA)</string>
+    <string name="ota_confirm_title">Actualización del firmware</string>
+    <string name="ota_confirm_message">¿Subir el archivo de firmware?\n%1$s</string>
+    <string name="ota_starting">Iniciando OTA…</string>
+    <string name="ota_uploading">Subiendo firmware…</string>
+    <string name="ota_done">OTA terminada (el dispositivo se reiniciará)</string>
+    <string name="ota_ready_timeout">El dispositivo no responde (tiempo de espera OTA_READY agotado)</string>
+    <string name="ota_no_file">No se ha seleccionado ningún archivo de firmware</string>
+    <string name="ota_http_ok">Subida terminada (HTTP %1$d)</string>
+    <string name="ota_http_fail">Error en la subida (HTTP %1$d)</string>
+    <string name="ota_http_exception">Error de subida: %1$s</string>
+    <string name="connect">Conectar</string>
+    <string name="connected">Conectado</string>
+    <string name="connecting">Conectando</string>
+    <string name="cancel">Cancelar</string>
+    <string name="confirm_calibration">Iniciar calibración</string>
+    <string name="confirm_ota">Iniciar OTA</string>
+    <string name="calibMessage">¡Cancela si los servos ya tienen los hilos colocados!</string>
+    <string name="calibTitle">ATENCIÓN</string>
+    <string name="tools">Herramientas</string>
+    <string name="closeView">Cerrar</string>
+    <string name="prefixPositionLabel">Empieza cada orden de voz con \"posición\" (ej.: posición abre)</string>
+    <string name="voiceControlDisabled">El control por voz está desactivado en los ajustes de la app</string>
+
+    <string name="notConnected">No conectado a ninguna mano KinetiX</string>
+    <string name="connectionFailed">Error de conexión</string>
+    <string name="noMacAddress">Configura la dirección MAC en los ajustes</string>
+    <string name="voiceControl">Control por voz</string>
+    <string name="device_list_title">Lista de manos KinetiX</string>
+    <string name="device_list_pick">Toca el dispositivo al que quieres conectarte</string>
+
+    <!-- Ajustes de la app -->
+    <string name="kinetixDevice">Dispositivo KinetiX</string>
+    <string name="macAddress">Dirección MAC</string>
+    <string name="deviceName">Nombre del dispositivo</string>
+    <string name="buttonsPosition">Posición de los botones</string>
+    <string name="safeFilter">Filtro de seguridad</string>
+    <string name="left">Izquierda</string>
+    <string name="center">Centro</string>
+    <string name="right">Derecha</string>
+    <string name="action_devices">Dispositivos</string>
+    <string name="languagePackageMessage">Para usar el reconocimiento de voz en %s, descarga ese idioma sin conexión en el Asistente de Google y reinicia la aplicación</string>
+    <string name="audioAuthorization">Para usar el reconocimiento de voz tienes que dar permiso al micrófono</string>
+
+    <string name="ota_wifi_ssid_hint">Red wifi (SSID)</string>
+    <string name="ota_wifi_password_hint">Contraseña wifi</string>
+    <string name="error_ssid_required">El SSID es obligatorio</string>
+    <string name="error_password_required">La contraseña es obligatoria</string>
+    <string name="copy" tools:ignore="PrivateResource">Copiar</string>
+
+    <!-- Ajustes KinetiX -->
+    <string name="title_activity_kinetix_settings">Ajustes KinetiX</string>
+    <string name="coming_soon">Próximamente…</string>
+    <string name="firmware_settings">Ajustes del firmware</string>
+    <string name="experimental_settings">Ajustes experimentales</string>
+    <string name="flags">Indicadores</string>
+    <string name="flag">Indicador</string>
+    <string name="flag1">Indicador 1</string>
+    <string name="flag2">Indicador 2</string>
+    <string name="flag3">Indicador 3</string>
+    <string name="flag4">Indicador 4</string>
+
+    <string name="integers">Enteros</string>
+    <string name="integer1">Entero 1</string>
+    <string name="integer2">Entero 2</string>
+    <string name="integer3">Entero 3</string>
+    <string name="integer4">Entero 4</string>
+
+    <string name="strings">Textos</string>
+    <string name="string1">Texto 1</string>
+    <string name="string2">Texto 2</string>
+    <string name="string3">Texto 3</string>
+    <string name="string4">Texto 4</string>
+
+    <!-- Contraseña -->
+    <string name="password_required">Se necesita contraseña</string>
+    <string name="enter_password">Introduce la contraseña:</string>
+    <string name="current_password">Contraseña actual:</string>
+    <string name="new_password_optional">Nueva contraseña (opcional):</string>
+    <string name="reset_password">Dejar la contraseña vacía</string>
+    <string name="send">Enviar</string>
+    <string name="password_error">Contraseña incorrecta</string>
+    <string name="password_settings">Ajustes de contraseña</string>
+    <string name="btn_password">Contraseña</string>
+</resources>

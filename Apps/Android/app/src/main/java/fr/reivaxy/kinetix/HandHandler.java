@@ -8,8 +8,6 @@ import androidx.preference.PreferenceManager;
 
 import java.nio.charset.StandardCharsets;
 import java.util.Locale;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 
 public class HandHandler {
@@ -19,10 +17,8 @@ public class HandHandler {
     private static FirstFragment fragment = null;
     private static VoiceStatusUI voiceStatusUI = null;
     private CustomSTT cstt;
-    private final Pattern pattern1 = Pattern.compile(".*\\bposition (\\w*)\\b.*");
-
-    // Some positions are two words
-    private final Pattern pattern2 = Pattern.compile(".*\\bposition (\\w*\\b \\w*)\\b.*");
+    // MODIFICADO (aula, español): el análisis de la frase está ahora en VoiceCommandParser,
+    // que entiende "posición"/"position", palabras con tilde o ñ, y órdenes de dos palabras.
 
     private String lastPosition = "";
 
@@ -76,29 +72,19 @@ public class HandHandler {
     }
 
     public void gotVocalMessage(String message) {
-        if (message.startsWith("connect")) {
+        if (VoiceCommandParser.isConnectRequest(message)) {
             connect();
             return;
         }
-        Matcher matcher1 = pattern1.matcher(message);
-        if (!matcher1.matches()) {
+        VoiceCommandParser.Result result = VoiceCommandParser.parse(message);
+        if (result == null) {
             Log.i(TAG, String.format("No pattern found in: '%s'", message));
             return;
         }
-        String position = matcher1.group(1);
-        Log.i(TAG, String.format("Position found: '%s'", position));
+        Log.i(TAG, String.format("Position found: '%s'", result.words));
+        voiceStatusUI.setResult(result.words);
 
-        String translated = translateMessage(position);
-        if (translated == null) {
-            Matcher matcher2 = pattern2.matcher(message);
-            if (!matcher2.matches()) {
-                Log.i(TAG, String.format("No pattern found in: '%s'", message));
-                return;
-            }
-            position = matcher2.group(1);
-            translated = translateMessage(position);
-        }
-
+        String translated = result.command;
         Log.i(TAG, String.format("Translated '%s' to '%s'", message, translated));
         if (translated == null) {
             return;
@@ -127,142 +113,6 @@ public class HandHandler {
             Log.e(TAG, "setPosition: not connected");
             fragment.showConnected(false);
         }
-    }
-
-    private String translateMessage(String position) {
-
-        voiceStatusUI.setResult(position);
-
-        boolean checkFilter = false;
-        switch(position) {
-            case "1":
-            case "un":
-            case "one":
-            case "pointé":
-            case "pointée":
-            case "pointe":
-            case "pointer":
-            case "montrer":
-            case "show":
-            case "clavier":
-            case "pointing":
-            case "point":
-            case "keyboard":
-                position = "one";
-                break;
-
-            case "2":
-            case "deux":
-            case "victoire":
-            case "de":
-            case "to":
-            case "too":
-            case "two":
-            case "victory":
-                position = "two";
-                break;
-
-            case "3":
-            case "trois":
-            case "three":
-                position = "three";
-                break;
-
-            case "4":
-            case "quatre":
-            case "for":
-            case "four":
-                position = "four";
-                break;
-
-            case "okay":
-            case "ok":
-                position = "ok";
-                break;
-
-            case "open":
-            case "opened":
-            case "ouvre":
-            case "ouvrir":
-            case "ouvert":
-            case "ouverte":
-            case "five":
-            case "cinq":
-            case "5":
-                position = "five";
-                break;
-
-            case "fermer":
-            case "ferme":
-            case "fermé":
-            case "fermée":
-            case "close":
-            case "closed":
-            case "clothe":
-            case "fist":
-            case "clothes":  // I need to improve my pronunciation...
-                position = "fist";
-                break;
-
-            case "scratch":
-            case "gratte":
-            case "gratter":
-            case "gratté":
-                position = "scratch";
-                break;
-
-            case "pinch":
-            case "open pinch":
-            case "opened pinch":
-            case "pince ouverte":
-                position = "openPinch";
-                break;
-
-            case "close pinch":
-            case "closed pinch":
-            case "pince fermée":
-            case "pince fermer":
-                position = "closePinch";
-                break;
-
-            case "finger":
-            case "the finger":
-            case "doigt":
-            case "doigt d'honneur":
-                position = "fu";
-                checkFilter = true;
-                break;
-
-            case "come here":
-            case "come":
-            case "viens":
-            case "viens ici":
-            case "venez":
-            case "venez ici":
-                position = "come";
-                break;
-
-            case "rock":
-            case "love":
-                position = position;  // yeah, I know.
-                break;
-
-            case "demo":
-            case "démo":
-            case "demonstration":
-            case "démonstration":
-                position = "demo";
-                break;
-
-            default:
-                position = null;  // Avoid stopping on non recognized commands
-        }
-        SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(fragment.getContext());
-        boolean safeFilter = preferences.getBoolean("safeFilter", false);
-        if (safeFilter && checkFilter) {
-            position = null;
-        }
-        return position;
     }
 
     public void stop() {

@@ -2,7 +2,7 @@
 
 > [!NOTE]
 > Este repositorio es una **copia adaptada (fork)** del proyecto original **[KinetiX de Xavier Grosjean (reivaxy)](https://github.com/reivaxy/kinetix)**, preparada para construir la mano en el aula de **Tecnología de 4.º de ESO**.
-> Añade el **control por voz en español** a la app Android y traduce su interfaz. Todo lo demás (piezas 3D, electrónica y firmware) es el trabajo original de su autor.
+> Añade el **control por voz en español** a la app Android, traduce su interfaz y añade una **web de control en español**. Todo lo demás (piezas 3D, electrónica y firmware) es el trabajo original de su autor.
 
 ## Autoría y créditos
 
@@ -25,7 +25,18 @@ Gracias a Xavier Grosjean por publicar el proyecto completo con licencia abierta
 - Se mantienen todas las órdenes originales en inglés y francés.
 - **11 pruebas automáticas** del reconocimiento de órdenes (`VoiceCommandParserTest.java`).
 - **Compilación automática de la APK** con GitHub Actions (workflow *Compilar APK en español*).
-- El **firmware de la mano no cambia**: la app envía las mismas órdenes que la original.
+- **Web de control en español** (`Apps/ChromeBrowser/index_es.html`): la misma web de control de la mano por Bluetooth desde Chrome o Edge, en español, inglés y francés. Los gestos tienen nombre en español, se aceptan órdenes escritas en español y los dedos aparecen con su nombre (pulgar, índice, corazón, anular y meñique).
+- El **firmware de la mano no cambia**: la app y la web envían las mismas órdenes que las originales.
+
+### Web de control en español
+
+Ábrela en **Chrome o Edge** (ordenador o móvil Android) desde un equipo con Bluetooth:
+
+**https://susanaoubina.github.io/kinetix/index_es.html**
+
+No hay que instalar nada, y la página solo se comunica con la mano: sin cookies ni envío de datos a servidores. No funciona en iPhone/iPad ni con Firefox o Safari.
+
+Órdenes que se pueden escribir en el campo *Personalizado*: abre, cierra, pinza, cierra pinza, uno… cinco, vale, ven, rasca, señala, cuernos, te quiero, reposo. También se aceptan las órdenes originales en inglés.
 
 ### Órdenes de voz
 
@@ -53,6 +64,7 @@ Gracias a Xavier Grosjean por publicar el proyecto completo con licencia abierta
 | `Apps/Android/app/src/test/java/fr/reivaxy/kinetix/VoiceCommandParserTest.java` | **Nuevo.** Pruebas automáticas. |
 | `Apps/Android/app/build.gradle.kts` | Nombre de versión `0.4-PWD-ES`. |
 | `.github/workflows/build-apk.yml` | **Nuevo.** Compila la APK en GitHub. |
+| `Apps/ChromeBrowser/index_es.html` | **Nuevo.** Web de control en español (la original, `index.html`, no cambia). |
 | `README.md` | Este archivo, en español. |
 
 ### Cómo conseguir la APK
@@ -71,7 +83,7 @@ El coste estimado es de menos de 40 $, según dónde se compren las piezas, y el
 
 Lista de materiales (BOM): https://github.com/reivaxy/kinetix/blob/main/hardware/Schematics/BOM.md
 
-Conéctate por Bluetooth a tu KinetiX cercana desde aquí: https://reivaxy.github.io/kinetix/
+Web de control original (inglés y francés): https://reivaxy.github.io/kinetix/ · Versión en español: https://susanaoubina.github.io/kinetix/index_es.html
 
 > [!TIP]
 > Las instrucciones detalladas de montaje están en la [wiki del proyecto original](https://github.com/reivaxy/kinetix/wiki).<br/>

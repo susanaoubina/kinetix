@@ -1,88 +1,149 @@
-# KINETIX HAND
+# MANO KINETIX · Versión educativa en español
 
-[French](https://github-com.translate.goog/reivaxy/kinetix?_x_tr_sl=en&_x_tr_tl=fr&_x_tr_hl=fr)
-[Spanish](https://github-com.translate.goog/reivaxy/kinetix?_x_tr_sl=en&_x_tr_tl=es&_x_tr_hl=fr)
-[German](https://github-com.translate.goog/reivaxy/kinetix?_x_tr_sl=en&_x_tr_tl=de&_x_tr_hl=fr)
-[English](https://github.com/reivaxy/kinetix)
+> [!NOTE]
+> Este repositorio es una **copia adaptada (fork)** del proyecto original **[KinetiX de Xavier Grosjean (reivaxy)](https://github.com/reivaxy/kinetix)**, preparada para construir la mano en el aula de **Tecnología de 4.º de ESO**.
+> Añade el **control por voz en español** a la app Android y traduce su interfaz. Todo lo demás (piezas 3D, electrónica y firmware) es el trabajo original de su autor.
 
-The cost is estimated less than $40, depending on where your order parts from, and the weight is less than 300g.
+## Autoría y créditos
 
-BOM: https://github.com/reivaxy/kinetix/blob/main/hardware/Schematics/BOM.md
+| Papel | Quién |
+|---|---|
+| **Creador del proyecto KinetiX** (diseño, electrónica, firmware, app Android y web de control) | **Xavier Grosjean** ([reivaxy](https://github.com/reivaxy)) |
+| **Diseño 3D en el que se basa la mano** | **Mat Bowtell**, autor de la [Kinetic Hand](https://www.thingiverse.com/thing:4618922) |
+| **Adaptación educativa y voz en español** | **[susanaoubina](https://github.com/susanaoubina)**, docente de Tecnología |
+| **Asistencia en la programación, las pruebas y la documentación** | **Claude Opus 5.5** (modelo de inteligencia artificial de [Anthropic](https://www.anthropic.com)) |
 
-Connect to your nearby KinetiX through Bluetooth here: https://reivaxy.github.io/kinetix/
+Gracias a Xavier Grosjean por publicar el proyecto completo con licencia abierta y a Mat Bowtell por su diseño. Sin su trabajo esta adaptación no existiría.
+
+---
+
+## Novedades de esta versión
+
+- **Control por voz en español** en la app Android. Cada orden empieza por la palabra **"posición"**, por ejemplo: *"posición abre"*, *"posición cierra"*, *"posición dos"*, *"posición pinza cerrada"*.
+- **Interfaz de la app en español**: se muestra automáticamente si el móvil está en español.
+- **Se ha eliminado el gesto ofensivo** del control por voz: ninguna palabra lo activa.
+- Se mantienen todas las órdenes originales en inglés y francés.
+- **11 pruebas automáticas** del reconocimiento de órdenes (`VoiceCommandParserTest.java`).
+- **Compilación automática de la APK** con GitHub Actions (workflow *Compilar APK en español*).
+- El **firmware de la mano no cambia**: la app envía las mismas órdenes que la original.
+
+### Órdenes de voz
+
+| Di… | La mano… |
+|---|---|
+| posición **abre** / **cinco** | Abre todos los dedos |
+| posición **cierra** / **puño** | Cierra el puño |
+| posición **uno** / **señala** | Señala con el índice |
+| posición **dos** / **tres** / **cuatro** | Cuenta con los dedos |
+| posición **vale** | Gesto de OK |
+| posición **pinza** / **pinza cerrada** | Pinza abierta / cerrada |
+| posición **ven** | Gesto de "ven aquí" |
+| posición **rasca** | Rasca sin parar hasta la siguiente orden |
+| posición **cuernos** / **te quiero** | Gestos de rock y "te quiero" |
+| posición **reposo** | Posición de descanso |
+| **conecta** | Conecta la app con la mano |
+
+### Archivos modificados respecto al original
+
+| Archivo | Cambio |
+|---|---|
+| `Apps/Android/app/src/main/java/fr/reivaxy/kinetix/VoiceCommandParser.java` | **Nuevo.** Convierte la frase reconocida en la orden para la mano. |
+| `Apps/Android/app/src/main/java/fr/reivaxy/kinetix/HandHandler.java` | Usa `VoiceCommandParser` en lugar del análisis anterior. |
+| `Apps/Android/app/src/main/res/values-es/strings.xml` | **Nuevo.** Textos de la app en español. |
+| `Apps/Android/app/src/test/java/fr/reivaxy/kinetix/VoiceCommandParserTest.java` | **Nuevo.** Pruebas automáticas. |
+| `Apps/Android/app/build.gradle.kts` | Nombre de versión `0.4-PWD-ES`. |
+| `.github/workflows/build-apk.yml` | **Nuevo.** Compila la APK en GitHub. |
+| `README.md` | Este archivo, en español. |
+
+### Cómo conseguir la APK
+
+1. Pestaña **Actions** → workflow **Compilar APK en español**.
+2. Abre la ejecución más reciente con la marca verde ✓.
+3. En **Artifacts**, descarga **kinetix-espanol-apk** (un .zip que contiene `app-debug.apk`).
+
+Si el móvil tiene instalada la app KinetiX original, hay que desinstalarla antes: las dos usan el mismo identificador con firmas distintas. El móvil debe estar en español y tener descargado el **español para el reconocimiento de voz sin conexión**.
+
+---
+
+## El proyecto original (traducción del README de Xavier Grosjean)
+
+El coste estimado es de menos de 40 $, según dónde se compren las piezas, y el peso es inferior a 300 g.
+
+Lista de materiales (BOM): https://github.com/reivaxy/kinetix/blob/main/hardware/Schematics/BOM.md
+
+Conéctate por Bluetooth a tu KinetiX cercana desde aquí: https://reivaxy.github.io/kinetix/
 
 > [!TIP]
-> Detailed assembly instructions are available in the [wiki section](https://github.com/reivaxy/kinetix/wiki)<br/>
-> 
-> We suggest you read it before starting building this project to make sure you have the required tools. It is not very
-> difficult, but when you don't have a soldering iron, you don't have a soldering iron 😉
-> 
-> **Be sure to read the "parts" chapter about the servo motors** that come in many flavors, only one of which is supported for now.
+> Las instrucciones detalladas de montaje están en la [wiki del proyecto original](https://github.com/reivaxy/kinetix/wiki).<br/>
+>
+> Te recomendamos leerlas antes de empezar, para asegurarte de que tienes las herramientas necesarias. No es muy
+> difícil, pero si no tienes soldador, no tienes soldador 😉
+>
+> **Lee con atención el capítulo de piezas sobre los servomotores.** Existen muchas variantes y, por ahora, solo una es compatible.
 
 > [!TIP]
-> You need not build the firmware or the android app, binaries are available in the [releases section](https://github.com/reivaxy/kinetix/releases)
-> 
-> **BEWARE**: for now, voice control via bluetooth is only available with the **ANDROID application**, but soon via a webpage opened in Chrome browser for all platforms where Chrome is supported.
-> There is a prototype iPhone application that allows control by pressing buttons on the screen.
- 
+> No hace falta compilar el firmware ni la app Android: los binarios originales están en la [sección de releases del proyecto original](https://github.com/reivaxy/kinetix/releases).
+>
+> **ATENCIÓN**: según el autor original, el control por voz mediante Bluetooth solo está disponible, por ahora, en la **aplicación ANDROID**. Pronto lo estará también desde una página web abierta en Chrome, en todas las plataformas compatibles con Chrome.
+> Existe un prototipo de aplicación para iPhone que permite controlar la mano pulsando botones en la pantalla.
 
-> [!CAUTION] 
-> The work in this repository is released under licence Creative Commons 
-> Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0) open-source license<br/>
-> Please read this license to understand what you may and may not do with these files (software and 
-> hardware):<br/> 
-> https://creativecommons.org/licenses/by-nc-sa/4.0/<br/><br/>
-> The 3D part of this work is based on the Kinetic Hand, created and released by Mat Bowtell:<br/>
+> [!CAUTION]
+> El trabajo de este repositorio se publica con la licencia Creative Commons
+> Reconocimiento-NoComercial-CompartirIgual 4.0 Internacional (CC BY-NC-SA 4.0).<br/>
+> Lee esta licencia para saber qué puedes y qué no puedes hacer con estos archivos (software y
+> hardware):<br/>
+> https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es<br/><br/>
+> La parte 3D de este trabajo se basa en la Kinetic Hand, creada y publicada por Mat Bowtell:<br/>
 > https://www.thingiverse.com/thing:4618922<br/><br/>
-> To me, the most important part of it is "non commercial": do not use this work to sell anything, 
-> in any way, no matter how derivative it is.<br/><br/>
-> =============== DISCLAIMER of liability =============== <br/>
-> This is not a medical device. You must not use it as a missing limb replacement without checking with
-> medical professionals if this is appropriate.<br/>
-> Also, this is still a work in progress and should not be used until it has reached some level of 
-> completion and testing.<br/>  
-> You build it and use it at your own risks.  
-> 
-> Contributions are welcome, please try as much as possible to respect the [contribution guidelines](./CONTRIBUTING.md), thanks!
+> Para el autor original, lo más importante es la parte "no comercial": no uses este trabajo para vender nada,
+> de ninguna forma, por muy derivado que sea.<br/><br/>
+> =============== EXENCIÓN DE RESPONSABILIDAD =============== <br/>
+> Esto no es un dispositivo médico. No debe usarse para sustituir una extremidad ausente sin consultar
+> antes con profesionales sanitarios si es adecuado.<br/>
+> Además, sigue siendo un trabajo en desarrollo y no debería usarse hasta que alcance cierto nivel de
+> madurez y de pruebas.<br/>
+> Lo construyes y lo usas bajo tu propia responsabilidad.
+>
+> En el proyecto original se aceptan contribuciones; respeta en lo posible sus [normas de contribución](./CONTRIBUTING.md).
 
-Main features (WIP): 5 independantly controlled fingers, bluetooth connexion to control movements from a mobile phone, edit settings, wirelessly update the firmware (using also Wifi), extensibility to add sensors and more.
+Características principales (en desarrollo): 5 dedos controlados de forma independiente, conexión Bluetooth para controlar los movimientos desde un móvil, edición de ajustes, actualización inalámbrica del firmware (también por wifi) y posibilidad de ampliarla con sensores y más funciones.
 
-I've been a maker and board member of [the French e-Nable association](https://e-nable.fr/fr/) for a few years, and I've 
-worked on several 3D printed devices intended for people missing part of a hand or an arm.
+Xavier Grosjean ha sido durante varios años maker y miembro de la junta directiva de [la asociación francesa e-Nable](https://e-nable.fr/fr/), y ha trabajado en varios dispositivos impresos en 3D para personas a las que les falta parte de una mano o de un brazo.
 
-The most recent of these devices is the [Kinetic hand, designed by Mat Bowtell](https://www.thingiverse.com/thing:4618922), which is easy to print and assemble, with 
-a smoother and more natural look than older devices such as the Phoenix Unlimbited.
+El más reciente de esos dispositivos es la [Kinetic Hand, diseñada por Mat Bowtell](https://www.thingiverse.com/thing:4618922). Es fácil de imprimir y montar, y tiene un aspecto más suave y natural que otros dispositivos anteriores, como la Phoenix Unlimbited.
 
-These devices are muscle activated and require their user to still have a functional wrist or an elbow.
-When I worked on this project, there was only one low cost motor activated 3D printed device, the [Exii Hackberry](https://www.exiii-hackberry.com/) with all the documentation needed to build it.
-It's a great device, but I found it somehow uneasy to print and assemble, with many small fragile parts, it's still a bit expensive, and I thought
-more recent electronic components would allow going further.
+Esos dispositivos se accionan con los músculos y necesitan que la persona conserve una muñeca o un codo funcionales.
+Cuando el autor empezó este proyecto, solo existía un dispositivo impreso en 3D, de bajo coste y movido por motores, con toda la documentación necesaria para construirlo: la [Exii Hackberry](https://www.exiii-hackberry.com/).
+Es un gran dispositivo, pero al autor le resultó algo difícil de imprimir y montar, con muchas piezas pequeñas y frágiles. Además, sigue siendo algo caro, y pensó que los componentes electrónicos más recientes permitirían ir más allá.
 
-Which is why in 2023 I started to work on this project to combine both new hand design, and recent 
-electronic microcontroller to drive the servomotors. I've investigated several solutions and here is the most promising one.
+Por eso, en 2023, empezó este proyecto para combinar el nuevo diseño de mano con un microcontrolador moderno que mueve los servomotores. Investigó varias soluciones y esta es la más prometedora.
 
-This is still very much a Work In Progress:
-- The bluetooth connectivity is not secured, and voice control will work with anyone's voice.
-- The wires tension is not adjustable
+Sigue siendo, en gran medida, un trabajo en desarrollo:
+- La conexión Bluetooth no es segura, y el control por voz funciona con la voz de cualquier persona.
+- La tensión de los hilos no es ajustable.
 ...
 
-                                                      
-Like the Hackberry and unlike the Kinetic, due to tight mechanical constraints, the Kinetix can't be resized to fit smaller limbs.
-I have another project (in very early stage) which might help with this, that is using only one big servo for all fingers, of course with
-very different capabilities and features.
+Como la Hackberry y a diferencia de la Kinetic, por las fuertes limitaciones mecánicas, la KinetiX no se puede reducir de tamaño para extremidades más pequeñas.
+El autor tiene otro proyecto, en fase muy inicial, que podría ayudar en esto: usa un único servo grande para todos los dedos, con capacidades y funciones muy distintas, claro.
 
-Adding a small "shield" board on top of main board, capabilities can easily be extended. This videos shows tests with a very simple pressure sensor:
+Añadiendo una pequeña placa de ampliación ("shield") sobre la placa principal, se pueden ampliar fácilmente sus capacidades. Este vídeo muestra pruebas con un sensor de presión muy sencillo:
 
 https://github.com/user-attachments/assets/475526ec-1bb6-489a-a5ff-d1ec1696035d
 
-Since May 12th 2024, it can be activated with voice control using an Android application (please enable sound on this video or it won't make much sense :) )
+Desde el 12 de mayo de 2024 se puede activar con control por voz mediante una aplicación Android. Activa el sonido de este vídeo o no tendrá mucho sentido :)
 
 https://github.com/reivaxy/kinetix/assets/3592991/68d8df24-c723-40e2-a849-26ecd64f889a
 
-
-And here was the early first prototype, testing speed:
+Y este fue el primer prototipo, probando la velocidad:
 
 https://github.com/reivaxy/kinetix/assets/3592991/b644f965-3c86-4bcd-a1fd-c3cf471b4016
 
+Consulta la [última release del proyecto original](https://github.com/reivaxy/kinetix/releases/) para descargar la APK original con control por voz en inglés y francés.
 
-Check [latest release](https://github.com/reivaxy/kinetix/releases/) for APK with voice control
+---
+
+## Licencia de esta adaptación
+
+Esta adaptación es una obra derivada y se publica con la **misma licencia que el original, [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es)**: hay que citar al autor original, el uso no puede ser comercial y las obras derivadas deben compartirse con la misma licencia.
+
+Uso educativo: la mano KinetiX es un prototipo para aprender. **No es un dispositivo médico.**
